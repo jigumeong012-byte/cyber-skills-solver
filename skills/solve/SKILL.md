@@ -8,7 +8,7 @@ description: >
   or checks the user's results against the marking sheet.
 argument-hint: "[attach task sheet + marking sheet, or paste your output]"
 metadata:
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Skills-competition solver (simple)
@@ -63,4 +63,4 @@ Of the ways to reach the same result, use **the one with the fewest commands**.
 
    Result is PASS / FAIL / UNKNOWN. For UNKNOWN, name the command output needed. Never award PASS on a guess.
 2. Fix commands follow the minimum-command rules and are ready to paste.
-3. If the task's solution page exists in Notion, update only the fixed steps and add any new symptom as one line in that step's "If it fails" toggle.
+3. If you created a Notion solution row in this conversation, update only the fixed steps in it and add any new symptom as one line in that step's "If it fails" toggle.

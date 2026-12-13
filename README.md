@@ -51,7 +51,7 @@ Manual install: download [`dist/cyber-skills-solver.plugin`](dist/cyber-skills-s
 With a Notion connector, the solution is also written to Notion:
 
 ```
-<your competition database> → <task number row> → "Solution v1 (date)" page
+<your competition database> → new row "<task> solution (date)"
 ```
 
 The page is a stack of collapsible toggles (host → marking item → If it fails), so you open only what you need.
