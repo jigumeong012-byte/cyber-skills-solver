@@ -71,7 +71,7 @@ If the marking sheet names a kind ("using a CiliumNetworkPolicy"), use exactly t
   Behaviour can vary by version, so always verify both allowed and denied traffic with real curl. For the standard form use NetworkPolicy with `podSelector: {}` and `policyTypes: [Ingress, Egress]`.
 - Confirm with `kubectl get cnp -A`, `kubectl describe cnp <name> -n <ns>`, and the POLICY column in `cilium endpoint list`.
 
-## Connectivity checks (for verify.sh)
+## Connectivity checks
 
 ```bash
 # temporary client pod (only images provided by the task)
@@ -79,7 +79,7 @@ kubectl -n "$SRC_NS" run tmp-client --image="$CLIENT_IMAGE" --restart=Never --co
 kubectl -n "$SRC_NS" wait --for=condition=Ready pod/tmp-client --timeout=60s
 # allowed
 kubectl -n "$SRC_NS" exec tmp-client -- curl -s -o /dev/null -w '%{http_code}' -m 3 http://svc.ns.svc.cluster.local
-# blocked: must time out (check_fail)
+# blocked: must time out
 kubectl -n "$OTHER_NS" exec tmp-client -- curl -s -m 3 http://svc.ns.svc.cluster.local
 ```
 - Always pass a timeout (`-m 3`), or deny checks never finish.

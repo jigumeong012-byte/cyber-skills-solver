@@ -62,15 +62,3 @@ copy running-config startup-config
 4. Order matters: first match wins. Specific rules first.
 5. Named ACLs (`ip access-list extended WEB-ONLY`) are easier to edit by sequence number. To rewrite fully: `no ip access-list extended NAME`, then re-enter.
 6. Applying the ACL (`ip access-group NAME in`) is often forgotten — an unapplied ACL does nothing.
-
-## Verification format (per device)
-
-Scripts cannot run on the device, so write `verify-<device>.md`:
-
-| Mark ID | Device | Command | PASS when this appears |
-|---|---|---|---|
-| 2-1 | SW1 | `show vlan brief` | `10 SALES active Et0/1` |
-| 2-4 | PC1 | `ping 192.168.20.10` | success (!!!!!) |
-| 2-5 | PC2 | `ping 192.168.20.10` | failure (U.U.U or .....) — must be blocked |
-
-Whatever can be checked from a Linux host (ping, ssh, curl) also goes into `verify.sh` as `check` / `check_fail`.

@@ -1,16 +1,7 @@
 # "If it fails" sections and extra commands by area
 
-Every step gets an "If it fails" section. Format: **symptom → cause → diagnostic command → fix command**.
-Write the symptom as the exact string the user will see (error message, status), so it is easy to find.
-
-```
-Symptom: `Active: failed (Result: exit-code)`
-Cause:   syntax error in the config file
-Check:   sudo nginx -t ; sudo journalctl -u nginx -n 30 --no-pager
-Fix:     correct the reported line → sudo nginx -t → sudo systemctl restart nginx
-```
-
-Give at least two symptoms per step, chosen from what actually goes wrong at that step. The tables below are a starting point.
+For each step, list only the one or two most common symptoms: `symptom string` → fix command.
+Write the symptom as the exact string on screen. Pick from the tables below and make the commands concrete.
 
 ## Common (Linux services)
 

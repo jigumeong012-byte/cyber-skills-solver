@@ -4,22 +4,23 @@ A Claude plugin for solving cyber security skills-competition tasks (built for t
 
 ## What it does
 
-| Component | Ask something like | You get |
-|---|---|---|
-| `/skills:solve` | "Here are the task sheet and marking sheet. Write a solution." | `solution.md` (steps with Why / How / Check / If it fails), `apply.sh` (or per-device paste blocks), `verify.sh` (self-grading), and optionally a Notion page |
-| `/skills:check` | "Compare my config and verify output with the marking sheet." | A PASS / FAIL / PARTIAL / UNKNOWN table per marking item, with exact fixes |
-| `solution-auditor` (agent) | used automatically before delivery | An independent review: missing items, value typos, missing persistence, script errors |
+One command: `/skills:solve`
 
-Prose is written in the language you use; commands and values stay verbatim.
+| Do this | You get |
+|---|---|
+| Attach the task sheet and marking sheet, run `/skills:solve` | The shortest solution that passes every marking item, as a Notion page (or in chat without Notion) |
+| Paste your command output or errors, run `/skills:solve` | A PASS / FAIL / UNKNOWN table per marking item with fix commands |
 
-## How it keeps errors down
+Prose follows your language; commands and values stay verbatim.
 
-- One marking item = one matrix row = one solution step = one verify check. The three ID lists are compared before delivery.
-- Every name, IP and port from the task sheet goes into a single parameter table; scripts use variables only.
-- Where the task sheet and marking sheet disagree, the item is marked `[CONFLICT]` and the marking sheet wins.
-- Scripts are idempotent, print the failing line number, and back up config files before editing.
-- `bash -n`, `shellcheck` and YAML parsing run before delivery.
-- Every step includes "If it fails": the exact error string, its cause, and diagnostic and fix commands.
+## How it keeps things short and correct
+
+- Only the commands the marking items need, using the fewest possible.
+- Config files written in one go; installs and restarts grouped in one line per host.
+- Grouped by host, so you switch consoles as little as possible.
+- Every marking ID is checked for coverage; where the sheets disagree, the marking sheet wins and the item is flagged `[CONFLICT]`.
+- Each step has a collapsed "If it fails" toggle with the one or two most common symptoms and their fixes.
+- Script files and self-grading scripts are available on request.
 
 ## Domains covered
 
@@ -48,22 +49,20 @@ With a Notion connector, the solution is also written to Notion:
 <your competition database> → <task number row> → "Solution v1 (date)" page
 ```
 
-The page is a stack of collapsible toggles (area → host → step → If it fails → symptom), so you open only what you need.
+The page is a stack of collapsible toggles (host → marking item → If it fails), so you open only what you need.
 
-To set your database, edit the "Configured default" block in `skills/solve/references/notion-publish.md`. If it is not set, the plugin searches your workspace and asks which database to use.
+To set your database, edit the `DATA_SOURCE` line in `skills/solve/references/notion-publish.md`. If it is not set, the plugin searches your workspace and asks which database to use.
 
 ## Usage
 
-Commands: `/skills:solve` (write a solution), `/skills:check` (judge your work against the marking sheet). You can also just ask in plain words.
 
-
-1. Attach the task sheet and the marking sheet (PDF, DOCX/HWP or images) and ask for a solution.
-2. Run `apply.sh`, then `verify.sh`.
-3. Paste any FAIL output back and ask for fixes.
+1. Attach the task sheet and the marking sheet (PDF, DOCX/HWP or images) and run `/skills:solve`.
+2. Follow the Notion page host by host.
+3. If something fails, paste the output and run `/skills:solve` again.
 
 ## Disclaimer
 
-Practice tool. Check the competition rules before using any AI assistance during an actual event. Solutions are generated without access to your environment; always run `verify.sh`.
+Practice tool. Check the competition rules before using any AI assistance during an actual event. Solutions are generated without access to your environment; always run the check command for each item.
 
 ## License
 
