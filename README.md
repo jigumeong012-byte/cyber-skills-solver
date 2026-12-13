@@ -29,17 +29,22 @@ Prose follows your language; commands and values stay verbatim.
 - Linux server hardening (SSH, accounts, firewalls, services, logging, auditd)
 - Other areas follow the same rules: exact values, verify the way the marker does, persist everything.
 
-## Install
+## Install (auto-updating)
 
-Download [`dist/cyber-skills-solver.plugin`](dist/cyber-skills-solver.plugin) (click it, then "Download raw file") and open it in Claude.
+Add this repository as a plugin marketplace, then install. New versions pushed here arrive as updates and replace the installed copy.
 
-Or build it yourself:
+Claude Code:
 
-```bash
-git clone https://github.com/jigumeong012-byte/cyber-skills-solver.git
-cd cyber-skills-solver
-./build.sh            # creates dist/cyber-skills-solver.plugin
 ```
+/plugin marketplace add jigumeong012-byte/cyber-skills-solver
+/plugin install skills@cyber-skills-solver
+```
+
+Update later with `/plugin marketplace update cyber-skills-solver` (or enable auto-update for this marketplace in `/plugin`).
+
+Claude app: add `jigumeong012-byte/cyber-skills-solver` as a marketplace in the plugin settings, then install `skills`.
+
+Manual install: download [`dist/cyber-skills-solver.plugin`](dist/cyber-skills-solver.plugin) and open it in Claude. Opening a newer file replaces the old one (same plugin name).
 
 ## Notion (optional)
 
@@ -51,7 +56,7 @@ With a Notion connector, the solution is also written to Notion:
 
 The page is a stack of collapsible toggles (host → marking item → If it fails), so you open only what you need.
 
-To set your database, edit the `DATA_SOURCE` line in `skills/solve/references/notion-publish.md`. If it is not set, the plugin searches your workspace and asks which database to use.
+The plugin finds your competition database by searching Notion (names like `Skills Competition` or `기능경기대회`). If there are several, it asks once.
 
 ## Usage
 

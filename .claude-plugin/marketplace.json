@@ -1,0 +1,16 @@
+{
+  "name": "cyber-skills-solver",
+  "owner": {
+    "name": "jigumeong012-byte"
+  },
+  "metadata": {
+    "description": "Skills-competition cyber security solver for Claude"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "Solve cyber security skills-competition tasks with the fewest commands that pass every marking item, written to Notion as collapsible toggles."
+    }
+  ]
+}

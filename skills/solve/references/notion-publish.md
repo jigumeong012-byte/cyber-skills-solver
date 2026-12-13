@@ -6,13 +6,12 @@
 <competition database> → <task number row> → "Solution v<n> (<YYYY-MM-DD>)" child page
 ```
 
-Configured default (edit after installing):
+Find the database without asking when possible (no config file, so plugin updates never wipe a setting):
 
-```
-DATA_SOURCE: (not set — e.g. collection://xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
-```
+1. Search Notion for databases named like `기능경기대회`, `Skills Competition`, `skills competition`, `기능대회`.
+2. Exactly one match → use it. Several → ask once which one. None → offer to create `Skills Competition` under a page the user names, or reply in chat instead.
+3. Fetch the data source before writing to get the title property name.
 
-- If not set, search Notion for a skills-competition database, ask the user once which one to use, and suggest filling in the line above. If they have none, offer to skip Notion and reply with the solution in chat.
 - Row title: follow existing rows (e.g. `24_Regional Task 3`); otherwise `<YY>_<competition> Task <n>`. Read it from the task sheet cover; ask if unknown.
 - Reuse an existing row with the same title. If a solution already exists, increment v (never overwrite).
 

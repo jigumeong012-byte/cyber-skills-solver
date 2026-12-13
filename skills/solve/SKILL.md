@@ -8,7 +8,7 @@ description: >
   or checks the user's results against the marking sheet.
 argument-hint: "[attach task sheet + marking sheet, or paste your output]"
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Skills-competition solver (simple)
