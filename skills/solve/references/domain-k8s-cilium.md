@@ -98,3 +98,46 @@ kubectl -n "$OTHER_NS" exec tmp-client -- curl -s -m 3 http://svc.ns.svc.cluster
 | Resource limits | `resources.requests/limits`, `LimitRange`, `ResourceQuota` |
 | Audit log | k3s: `kube-apiserver-arg: [audit-log-path=..., audit-policy-file=...]` in config.yaml, then restart |
 | Images | local images: `imagePullPolicy: IfNotPresent` / `Never`; k3s import: `k3s ctr images import <tar>` |
+
+## Traps confirmed on a real VM
+
+| Trap | Result | Prevention |
+|---|---|---|
+| No `gateway` in the interfaces file | k3s does not start | add `gateway <IP>`; check `ip route \| grep default` |
+| Empty `/etc/resolv.conf` | CoreDNS fails | write a resolv file and set k3s `resolv-conf: <file>` |
+| New hostname missing from `/etc/hosts` | sudo is slow | update the `127.0.1.1` line |
+| IPv6 left on `lo` | IP item scores 0 (inet6 remains) | sysctl `disable_ipv6=1` for `all`, `default`, `lo` and the interface |
+| Secrets created before encryption is on | "no plaintext" item scores 0 | start k3s with `secrets-encryption: true`, then create Secrets |
+| swap returns after reboot | host item scores 0 | `swapoff -a` + comment out in fstab + `systemctl daemon-reload` |
+| Overwriting k3s config.yaml | existing settings lost | append with `cat >> config.yaml` |
+| Missing `--dry-run=client -o yaml` on imperative generation | "YAML file generated" item scores 0 | `D='--dry-run=client -o yaml'` and add `$D` to every generate line |
+| Ingress via defaultBackend | unreliable | use `rules` |
+| runAsUser only at Pod level | security item at risk | set it in both Pod and container securityContext |
+| ingress-nginx default ssl-redirect | HTTP returns 308 → HTTP item scores 0 | annotation `nginx.ingress.kubernetes.io/ssl-redirect: "false"` (quoted) |
+| readOnlyRootFilesystem without /tmp | CrashLoopBackOff | emptyDir at `/tmp` |
+| Space after the colon in an image tag (`mariadb: 10.11`) | YAML error | no space inside names |
+| Only `--dry-run=server`, never applied | resources missing, several items lost | run the real `apply` after the check passes |
+| Working as root in `~/project` | wrong location | `su - <user>` first when the task names a user |
+| alias `k` after reboot | command not found | use `kubectl` |
+| Restart limits | penalty | `reload` often does not count; restart once at the end |
+
+## Useful checks and patterns
+
+- Ingress controller on node ports 80/443: `kubectl -n ingress-nginx patch deploy ingress-nginx-controller -p '{"spec":{"template":{"spec":{"hostNetwork":true,"dnsPolicy":"ClusterFirstWithHostNet"}}}}'`
+- Secret stored in plaintext? `grep -a '<password>' /var/lib/rancher/k3s/server/db/state.db; echo $?` → `1` means no plaintext
+- Encryption status: `k3s secrets-encrypt status | head -2` → `Enabled`
+- Secret values: `kubectl get secret <s> -n <ns> -o go-template='{{range $k,$v := .data}}{{$k}}={{$v|base64decode}}{{"\n"}}{{end}}'`
+- Deny check from a pod: `kubectl exec -n <ns> <pod> -- sh -c 'timeout 5 nc <svc>.<ns> <port> </dev/null; echo EXIT=$?'` → non-zero `EXIT` means blocked
+- Hubble drops: `kubectl -n kube-system exec ds/cilium -- hubble observe --verdict DROPPED --namespace <ns> --last 5`
+- `field is immutable` → `kubectl delete -f <file>` then apply again
+
+## Reading error messages
+
+| Message | Meaning |
+|---|---|
+| `unknown field "X"` | misspelled key (`sepc`, `prots`, `fromEndPoints`) |
+| `mapping values are not allowed` | a colon where none is allowed (`mariadb: 10.11`) |
+| `did not find expected ',' or '}'` | broken `{ }` |
+| `no matches for kind "X"` | kind case (`CiliumNetWorkPolicy`) |
+| `namespaces "X" not found` | namespace typo or not created |
+| `line N` | the real mistake is on that line or one or two lines above |

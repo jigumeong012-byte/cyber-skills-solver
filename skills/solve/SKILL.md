@@ -8,7 +8,7 @@ description: >
   or checks the user's results against the marking sheet.
 argument-hint: "[problem number + task sheet and marking sheet, or paste your output]"
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # Skills-competition solver (simple)
@@ -26,7 +26,18 @@ Write prose in the user's language. Keep commands and values verbatim.
 ## Solve mode
 
 1. **Read** both sheets fully (tables, topology, IP/account tables). Note the marking IDs and the values (names, IPs, ports, accounts). Copy values from the sheet; never retype.
-2. **Reference**: read only the one domain reference you need — k8s/k3s/Cilium → `references/domain-k8s-cilium.md`, routers/switches/PNETLab → `references/domain-network.md`, Linux servers → `references/domain-linux.md`.
+2. **Reference**: read only the references the task needs.
+
+   | Area | Reference |
+   |---|---|
+   | k8s / k3s / Cilium / Ingress / Secret encryption | `references/domain-k8s-cilium.md` |
+   | Routers / switches / PNETLab (Cisco IOS) | `references/domain-network.md` |
+   | Linux security (SSH, accounts, firewall, logging, auditd, Suricata) | `references/domain-linux.md` |
+   | Linux services (IP, DHCP, NAT, DNS, nginx, RADIUS, SFTP) | `references/domain-linux-services.md` |
+   | Windows Server (AD, GPO, DNS, DHCP, firewall) | `references/domain-windows.md` |
+
+   **Areas not listed** (VyOS, FortiGate, web hacking, forensics ...): solve without a reference using the same rules. Mark any command you are not sure of with `[CHECK]` and always include that step's check command.
+   **Earlier solutions on the same topic** in the user's competition database: if any exist, search them and prefer the methods that worked on a real VM and the errors already met. Skip this when a reference already covers the topic.
 3. **Write** the solution following the minimum-command rules below.
 4. **Coverage**: check once that every marking ID appears. Where the sheets disagree, follow the marking sheet and note `[CONFLICT]` at the top.
 5. **Publish**: if a Notion connector is available, add a **new row** to the competition database in one go per `references/notion-publish.md`, titled with the problem number the user gave (no date; ask first if not given). Never write into existing rows. Without Notion, reply with the solution in the same format.
@@ -47,6 +58,8 @@ Of the ways to reach the same result, use **the one with the fewest commands**.
 - Network devices: one `conf t` … `end` block plus `wr`. Keep each interface's config in one place.
 - Kubernetes: put all resources in one YAML with `---` and run `kubectl apply -f - <<'EOF'` once.
 - Persistence (enable, save) goes inside the relevant commands, not as a separate step.
+- Respect any restart/reboot limits in the task sheet. Prefer `reload` to apply changes; restart once at the end.
+- Use straight quotes (`' "`) only. Curly quotes (`‘ ’ “ ”`) copied from documents break commands.
 
 ## Writing rules
 

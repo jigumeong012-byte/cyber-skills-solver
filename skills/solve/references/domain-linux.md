@@ -30,3 +30,15 @@ Check the distribution: `cat /etc/os-release`. Package and service names differ 
 3. Editing a config file without restarting the service.
 4. Settings that vanish on reboot (iptables, `sysctl -w`, `ip addr add`) → persist them.
 5. Fixing permission digits (e.g. 640) but missing a required owner/group.
+
+## IDS (Suricata)
+
+```bash
+cp /etc/suricata/suricata.yaml /etc/suricata/suricata.yaml.bak
+sed -i -e 's/interface: eth0/interface: <iface>/' -e 's/- suricata\.rules/- local.rules/' /etc/suricata/suricata.yaml
+echo 'alert icmp any any -> any any (msg:"ICMP"; sid:1000001;)' > /var/lib/suricata/rules/local.rules
+suricata -T -c /etc/suricata/suricata.yaml && systemctl enable --now suricata
+```
+- Check: `systemctl is-active suricata` → `active`. Alerts: `/var/log/suricata/fast.log`
+- After changing only rules: `systemctl reload suricata` (usually not counted as a restart)
+- `sid` must be unique, 1000000 or higher

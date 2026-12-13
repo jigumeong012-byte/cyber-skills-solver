@@ -25,10 +25,12 @@ Prose follows your language; commands and values stay verbatim.
 
 ## Domains covered
 
-- Kubernetes / k3s / Cilium (network policies, RBAC, Pod Security, Hubble debugging)
+- Kubernetes / k3s / Cilium (network policies, Ingress, Secret encryption, RBAC, Pod Security, Hubble), with traps confirmed on a real VM
 - Network infrastructure on PNETLab (Cisco IOS: VLAN, trunk, port security, ACL, OSPF, NAT, SSH, AAA)
-- Linux server hardening (SSH, accounts, firewalls, services, logging, auditd)
-- Other areas follow the same rules: exact values, verify the way the marker does, persist everything.
+- Linux security (SSH, accounts, firewalls, logging, auditd, Suricata)
+- Linux network services (netplan/interfaces, DHCP and relay, ufw NAT, bind9, nginx with TLS and basic auth, FreeRADIUS + pam_radius, SFTP chroot)
+- Windows Server (AD DS, GPO, DNS, DHCP, firewall, auditing) via PowerShell
+- Anything else is solved with the same rules; uncertain commands are flagged `[CHECK]` with a check command.
 
 ## Install (auto-updating)
 
