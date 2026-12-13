@@ -30,7 +30,9 @@ Prose is written in the language you use; commands and values stay verbatim.
 
 ## Install
 
-Download `cyber-skills-solver.plugin` from the [Releases](../../releases) page and open it in Claude, or build it yourself:
+Download [`dist/cyber-skills-solver.plugin`](dist/cyber-skills-solver.plugin) (click it, then "Download raw file") and open it in Claude.
+
+Or build it yourself:
 
 ```bash
 git clone https://github.com/jigumeong012-byte/cyber-skills-solver.git
