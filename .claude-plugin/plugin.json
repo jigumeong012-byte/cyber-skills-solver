@@ -1,0 +1,10 @@
+{
+  "name": "cyber-skills-solver",
+  "version": "0.3.0",
+  "description": "Solve and verify cyber security skills-competition tasks (e.g. Korea National Skills Competition, Cyber Security) strictly against the task sheet and the marking sheet: step-by-step write-up, idempotent apply script, and a self-grading verify script, optionally published to Notion as collapsible toggles.",
+  "author": {
+    "name": "cyber-skills-solver contributors"
+  },
+  "license": "MIT",
+  "keywords": ["skills-competition", "worldskills", "cyber-security", "marking-sheet", "k3s", "cilium", "pnetlab", "network-security", "notion"]
+}
