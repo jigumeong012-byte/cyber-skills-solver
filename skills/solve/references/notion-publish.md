@@ -48,6 +48,33 @@ If it fails
 </toggle>
 ````
 
+## Troubleshooting log (bottom of the page)
+
+Create it only after resolving something the user reported as not working. Never when first writing the solution.
+
+````
+<toggle heading="h2">
+Troubleshooting log
+
+<toggle>
+<mark ID> `<error string>`
+
+Cause: one sentence.
+
+```bash
+(fix commands)
+```
+
+Check: `check command` → expected result
+</toggle>
+</toggle>
+````
+
+- Entry title: `<mark ID> <error string as shown on screen>`. Cause and check are one line each; commands are minimal (same rules as the solution).
+- If the toggle does not exist, create it at the end of the page with `insert_content` (position end).
+- If it exists, fetch the page and use `update_content` to replace the whole "Troubleshooting log" toggle block with the same block plus the new entry at the end. Touch nothing else.
+- Keep it as the last block on the page.
+
 ## Notes
 
 - The first line of a toggle is its title; content starts after a blank line. No blank line right next to a tag.

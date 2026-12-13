@@ -9,7 +9,7 @@ One command: `/skills:solve`
 | Do this | You get |
 |---|---|
 | Give the problem number, attach the task sheet and marking sheet, run `/skills:solve` | The shortest solution that passes every marking item, as a Notion page (or in chat without Notion) |
-| Paste your command output or errors, run `/skills:solve` | A PASS / FAIL / UNKNOWN table per marking item with fix commands |
+| Say it doesn't work and paste the error, run `/skills:solve` | The cause and fix commands, also logged in a "Troubleshooting log" toggle at the bottom of the Notion page |
 
 Prose follows your language; commands and values stay verbatim.
 
@@ -20,6 +20,7 @@ Prose follows your language; commands and values stay verbatim.
 - Grouped by host, so you switch consoles as little as possible.
 - Every marking ID is checked for coverage; where the sheets disagree, the marking sheet wins and the item is flagged `[CONFLICT]`.
 - Each step has a collapsed "If it fails" toggle with the one or two most common symptoms and their fixes.
+- Errors you report are resolved and logged at the bottom of the page, one collapsed toggle per error.
 - Script files and self-grading scripts are available on request.
 
 ## Domains covered

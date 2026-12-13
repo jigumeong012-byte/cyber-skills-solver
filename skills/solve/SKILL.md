@@ -3,12 +3,12 @@ name: solve
 description: >
   This skill should be used when the user attaches a skills-competition (cyber security) task sheet and
   marking sheet and asks to "solve this", "write a solution", "문제 풀어줘", "풀이 만들어줘", or pastes
-  command output / config and asks "is this right?", "fix the FAIL", "채점지랑 비교해줘". It writes the
+  command output / config and asks "is this right?", "it doesn't work", "I got an error", "안 돼", "fix the FAIL", "채점지랑 비교해줘". It writes the
   shortest solution that passes every marking item (to Notion as collapsible toggles when available),
   or checks the user's results against the marking sheet.
 argument-hint: "[problem number + task sheet and marking sheet, or paste your output]"
 metadata:
-  version: "0.5.3"
+  version: "0.6.0"
 ---
 
 # Skills-competition solver (simple)
@@ -54,13 +54,16 @@ Of the ways to reach the same result, use **the one with the fewest commands**.
 - Step title: `<mark ID> <action>`. Explanation: one sentence of why. Do not repeat what the code says.
 - "If it fails": only the one or two most common symptoms for that step: `symptom string` → fix command. Pick from `references/troubleshooting.md`.
 
-## Check mode
+## Check mode (when something fails)
 
-1. Compare what was pasted with the marking items and answer with one table:
+1. Find the cause from the pasted error or output. If you need to compare against marking items, use one table:
 
    | Mark ID | Result | Evidence | Fix command |
    |---|---|---|---|
 
    Result is PASS / FAIL / UNKNOWN. For UNKNOWN, name the command output needed. Never award PASS on a guess.
-2. Fix commands follow the minimum-command rules and are ready to paste.
-3. If you created a Notion solution row in this conversation, update only the fixed steps in it and add any new symptom as one line in that step's "If it fails" toggle.
+2. Fix commands follow the minimum-command rules and are ready to paste. Reply with one line of cause + commands + one line of check.
+3. If a Notion solution row exists (created in this conversation, or named by the user's problem number):
+   - If the solution itself was wrong, fix that step's commands.
+   - Add this error to the **"Troubleshooting log" toggle at the very bottom** of the page, using the format in `references/notion-publish.md`.
+   - If the user reports the same error again, update that entry instead of adding a new one.
