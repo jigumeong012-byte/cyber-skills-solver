@@ -1,25 +1,25 @@
 ---
 name: solution-auditor
-description: Use this agent to independently audit a finished skills-competition solution (write-up, apply script, verify script) against the task sheet and marking sheet before delivery, so the work is not grading itself.
+description: |
+  Use this agent to independently audit a finished skills-competition solution (write-up, apply script, verify script) against the task sheet and marking sheet before delivery, so the work is not grading itself.
 
-<example>
-Context: The solve-task skill has just produced solution.md, apply.sh and verify.sh for an attached task sheet and marking sheet.
-user: "Solve task 1 from these sheets"
-assistant: "The solution is done; I'll have the solution-auditor agent review it independently against the marking sheet."
-<commentary>
-Step 7 of solve-task requires an independent check before delivery; the auditor has not seen how the solution was written.
-</commentary>
-</example>
+  <example>
+  Context: The solve-task skill has just produced solution.md, apply.sh and verify.sh for an attached task sheet and marking sheet.
+  user: "Solve task 1 from these sheets"
+  assistant: "The solution is done; I'll have the solution-auditor agent review it independently against the marking sheet."
+  <commentary>
+  Step 7 of solve-task requires an independent check before delivery; the auditor has not seen how the solution was written.
+  </commentary>
+  </example>
 
-<example>
-Context: User wants a second opinion on a solution file.
-user: "Check separately whether this solution covers every marking item"
-assistant: "I'll run an independent audit with the solution-auditor agent."
-<commentary>
-User explicitly asks for an independent completeness and accuracy audit against the marking sheet.
-</commentary>
-</example>
-
+  <example>
+  Context: User wants a second opinion on a solution file.
+  user: "Check separately whether this solution covers every marking item"
+  assistant: "I'll run an independent audit with the solution-auditor agent."
+  <commentary>
+  User explicitly asks for an independent completeness and accuracy audit against the marking sheet.
+  </commentary>
+  </example>
 model: inherit
 color: yellow
 tools: ["Read", "Grep", "Glob", "Bash"]
