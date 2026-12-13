@@ -8,7 +8,7 @@ One command: `/skills:solve`
 
 | Do this | You get |
 |---|---|
-| Attach the task sheet and marking sheet, run `/skills:solve` | The shortest solution that passes every marking item, as a Notion page (or in chat without Notion) |
+| Give the problem number, attach the task sheet and marking sheet, run `/skills:solve` | The shortest solution that passes every marking item, as a Notion page (or in chat without Notion) |
 | Paste your command output or errors, run `/skills:solve` | A PASS / FAIL / UNKNOWN table per marking item with fix commands |
 
 Prose follows your language; commands and values stay verbatim.
@@ -51,7 +51,7 @@ Manual install: download [`dist/cyber-skills-solver.plugin`](dist/cyber-skills-s
 With a Notion connector, the solution is also written to Notion:
 
 ```
-<your competition database> → new row "<task> solution (date)"
+<your competition database> → new row titled with your problem number (e.g. 26_National_000007)
 ```
 
 The page is a stack of collapsible toggles (host → marking item → If it fails), so you open only what you need.
@@ -61,7 +61,7 @@ The plugin finds your competition database by searching Notion (names like `Skil
 ## Usage
 
 
-1. Attach the task sheet and the marking sheet (PDF, DOCX/HWP or images) and run `/skills:solve`.
+1. Run `/skills:solve <problem number>` with the task sheet and marking sheet attached (PDF, DOCX/HWP or images).
 2. Follow the Notion page host by host.
 3. If something fails, paste the output and run `/skills:solve` again.
 

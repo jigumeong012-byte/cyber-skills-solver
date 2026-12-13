@@ -6,9 +6,9 @@ description: >
   command output / config and asks "is this right?", "fix the FAIL", "채점지랑 비교해줘". It writes the
   shortest solution that passes every marking item (to Notion as collapsible toggles when available),
   or checks the user's results against the marking sheet.
-argument-hint: "[attach task sheet + marking sheet, or paste your output]"
+argument-hint: "[problem number + task sheet and marking sheet, or paste your output]"
 metadata:
-  version: "0.5.2"
+  version: "0.5.3"
 ---
 
 # Skills-competition solver (simple)
@@ -29,7 +29,7 @@ Write prose in the user's language. Keep commands and values verbatim.
 2. **Reference**: read only the one domain reference you need — k8s/k3s/Cilium → `references/domain-k8s-cilium.md`, routers/switches/PNETLab → `references/domain-network.md`, Linux servers → `references/domain-linux.md`.
 3. **Write** the solution following the minimum-command rules below.
 4. **Coverage**: check once that every marking ID appears. Where the sheets disagree, follow the marking sheet and note `[CONFLICT]` at the top.
-5. **Publish**: if a Notion connector is available, create the page in one go per `references/notion-publish.md`. Otherwise reply with the solution in the same format.
+5. **Publish**: if a Notion connector is available, add a **new row** to the competition database in one go per `references/notion-publish.md`, titled with the problem number the user gave (no date; ask first if not given). Never write into existing rows. Without Notion, reply with the solution in the same format.
 6. **Reply**: the Notion link plus any `[CONFLICT]`/`[CHECK]` items. Nothing else.
 
 Do not by default: create script files, self-grading scripts or matrix documents, call review agents, or write long explanations. Make them only if asked.

@@ -1,6 +1,6 @@
 {
   "name": "skills",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Solve cyber security skills-competition tasks with the fewest commands that pass every marking item, written to Notion as collapsible toggles; paste your output to check it against the marking sheet.",
   "author": {
     "name": "jigu"

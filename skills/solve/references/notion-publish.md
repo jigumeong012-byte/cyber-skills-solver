@@ -10,7 +10,8 @@ Find the database without asking when possible (no config file, so plugin update
 2. Exactly one match → use it. Several → ask once which one. None → offer to create `Skills Competition` under a page the user names, or reply in chat instead.
 3. Fetch the data source before writing to get the title property name.
 
-Row title: `<YY>_<competition> Task <n> solution (<YYYY-MM-DD>)`, following the language and naming style of existing rows (e.g. `26_전국 1과제 풀이 (2026-12-13)`). Read year, competition and task number from the task sheet cover; ask if unknown.
+Row title: **the problem number the user gives, exactly as given** (e.g. the user says `26_전국_000007` → title `26_전국_000007`). No date.
+If the user did not give a problem number, ask for it in one line before writing. Do not guess it from the task sheet.
 
 - If the same title exists, create a new row with ` v2`, ` v3` appended.
 - **Never write into existing rows or their child pages**, even when a row looks like the same task.
