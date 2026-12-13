@@ -1,13 +1,14 @@
 ---
-name: solve-task
+name: solve
 description: >
   This skill should be used when the user attaches a skills-competition task sheet and marking sheet
   (e.g. Korea National Skills Competition / WorldSkills, Cyber Security) and asks to "solve this task",
   "write a solution", "make a solution that passes the marking sheet", "문제 풀어줘", "풀이 만들어줘",
   "채점지 기준으로 솔루션 작성해줘". It produces a step-by-step write-up, an idempotent apply script,
   and a self-grading verify script mapped 1:1 to every marking item, and can publish the write-up to Notion.
+argument-hint: "[attach task sheet + marking sheet, then task number]"
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Solve a skills-competition task
@@ -112,7 +113,7 @@ If a Notion connector is available, follow `references/notion-publish.md`. If it
 
 - Send the files. Use simple names: `solution.md`, `apply.sh`, `verify.sh`.
 - Keep the reply short: Notion link (if any), what was produced, `[CONFLICT]`/`[CHECK]` items, run order in one line.
-- Nothing was executed on the real environment. When the user pastes `verify.sh` output, continue fixing FAIL items with the `verify-solution` skill.
+- Nothing was executed on the real environment. When the user pastes `verify.sh` output, continue fixing FAIL items with the `check` skill.
 
 ## Do not
 

@@ -4,11 +4,11 @@ description: |
   Use this agent to independently audit a finished skills-competition solution (write-up, apply script, verify script) against the task sheet and marking sheet before delivery, so the work is not grading itself.
 
   <example>
-  Context: The solve-task skill has just produced solution.md, apply.sh and verify.sh for an attached task sheet and marking sheet.
+  Context: The solve skill has just produced solution.md, apply.sh and verify.sh for an attached task sheet and marking sheet.
   user: "Solve task 1 from these sheets"
   assistant: "The solution is done; I'll have the solution-auditor agent review it independently against the marking sheet."
   <commentary>
-  Step 7 of solve-task requires an independent check before delivery; the auditor has not seen how the solution was written.
+  Step 7 of solve requires an independent check before delivery; the auditor has not seen how the solution was written.
   </commentary>
   </example>
 

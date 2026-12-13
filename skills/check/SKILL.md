@@ -1,12 +1,13 @@
 ---
-name: verify-solution
+name: check
 description: >
   This skill should be used when the user asks to "check my solution against the marking sheet",
   "review my verify.sh output", "fix the FAIL items", "find where I would lose points",
   "채점지랑 비교해줘", "FAIL 고쳐줘", or shares their own skills-competition config, commands or output
   and wants it judged. It rates every marking item PASS / FAIL / PARTIAL / UNKNOWN with evidence and gives exact fixes.
+argument-hint: "[paste verify.sh output or your config]"
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Verify a solution against the marking sheet
@@ -45,7 +46,7 @@ Check these separately and list any that apply under the table:
 - A setting that broke another item: over-broad default deny blocking DNS, routing protocols or management
 - Leftover test resources (test pods, temporary rules)
 
-For domain details, read the `solve-task` skill's `references/` (k8s-cilium, network, linux, troubleshooting).
+For domain details, read the `solve` skill's `references/` (k8s-cilium, network, linux, troubleshooting).
 
 ## 4. Fixes
 
@@ -60,6 +61,6 @@ If a fix affects other items (e.g. changing one policy changes other connectivit
 ## 5. Wrap up
 
 - First line: `PASS n / FAIL n / PARTIAL n / UNKNOWN n`.
-- With many fixes, bundle them into one fix script or paste block as a file (follow `solve-task`'s `references/script-style.md`; pass `bash -n` and `shellcheck`).
+- With many fixes, bundle them into one fix script or paste block as a file (follow `solve`'s `references/script-style.md`; pass `bash -n` and `shellcheck`).
 - When the user sends new `verify.sh` output, repeat only for remaining FAIL items.
-- If the task's solution page exists in Notion (see `solve-task`'s `references/notion-publish.md`), fetch it, correct the fixed steps, and add newly found symptoms as toggles inside that step's "If it fails" toggle. Change only what is needed.
+- If the task's solution page exists in Notion (see `solve`'s `references/notion-publish.md`), fetch it, correct the fixed steps, and add newly found symptoms as toggles inside that step's "If it fails" toggle. Change only what is needed.

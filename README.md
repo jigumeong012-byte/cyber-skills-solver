@@ -6,9 +6,9 @@ A Claude plugin for solving cyber security skills-competition tasks (built for t
 
 | Component | Ask something like | You get |
 |---|---|---|
-| `solve-task` skill | "Here are the task sheet and marking sheet. Write a solution." | `solution.md` (steps with Why / How / Check / If it fails), `apply.sh` (or per-device paste blocks), `verify.sh` (self-grading), and optionally a Notion page |
-| `verify-solution` skill | "Compare my config and verify output with the marking sheet." | A PASS / FAIL / PARTIAL / UNKNOWN table per marking item, with exact fixes |
-| `solution-auditor` agent | used automatically before delivery | An independent review: missing items, value typos, missing persistence, script errors |
+| `/skills:solve` | "Here are the task sheet and marking sheet. Write a solution." | `solution.md` (steps with Why / How / Check / If it fails), `apply.sh` (or per-device paste blocks), `verify.sh` (self-grading), and optionally a Notion page |
+| `/skills:check` | "Compare my config and verify output with the marking sheet." | A PASS / FAIL / PARTIAL / UNKNOWN table per marking item, with exact fixes |
+| `solution-auditor` (agent) | used automatically before delivery | An independent review: missing items, value typos, missing persistence, script errors |
 
 Prose is written in the language you use; commands and values stay verbatim.
 
@@ -50,9 +50,12 @@ With a Notion connector, the solution is also written to Notion:
 
 The page is a stack of collapsible toggles (area → host → step → If it fails → symptom), so you open only what you need.
 
-To set your database, edit the "Configured default" block in `skills/solve-task/references/notion-publish.md`. If it is not set, the plugin searches your workspace and asks which database to use.
+To set your database, edit the "Configured default" block in `skills/solve/references/notion-publish.md`. If it is not set, the plugin searches your workspace and asks which database to use.
 
 ## Usage
+
+Commands: `/skills:solve` (write a solution), `/skills:check` (judge your work against the marking sheet). You can also just ask in plain words.
+
 
 1. Attach the task sheet and the marking sheet (PDF, DOCX/HWP or images) and ask for a solution.
 2. Run `apply.sh`, then `verify.sh`.
